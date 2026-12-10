@@ -1,10 +1,15 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" dir="ltr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yusra Rezk Adham | Head of Inclusion &amp; Special Education Specialist (UAE)</title>
-  <meta name="description" content="Yusra Rezk Adham — Head of Inclusion & Special Education Specialist (SENCO) in the UAE with 7+ years of leadership experience in Autism, Down Syndrome, IEP frameworks, and UAE school inclusion standards." />
+  <title id="pageTitle">Yusra Rezk Adham | Head of Inclusion &amp; Special Education Specialist (UAE)</title>
+  <meta id="metaDesc" name="description" content="Yusra Rezk Adham — Head of Inclusion &amp; Special Education Specialist (Autism &amp; Down Syndrome) in the UAE with 7+ years of experience supporting Students of Determination across American and international schools." />
+
+  <!-- Open Graph & Social Meta Tags -->
+  <meta id="ogTitle" property="og:title" content="Yusra Rezk Adham | Head of Inclusion &amp; Special Education Specialist" />
+  <meta id="ogDesc" property="og:description" content="7+ years of experience leading inclusive education, IEP frameworks, and multidisciplinary support in the UAE." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yusrarezk.github.io/yusra-portfolio/" />
 
   <!-- Google Fonts: Plus Jakarta Sans, Lora, and Cairo for Arabic accents -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,11 +56,15 @@
   </script>
 
   <style>
-    /* Custom subtle background texture & print optimizations */
+    /* Custom subtle background texture & language typography helpers */
     body {
       background-color: #FDFCFA;
       color: #1E293B;
       -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="rtl"] body {
+      font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
     }
 
     .glass-nav {
@@ -111,57 +120,70 @@
             YR
           </div>
           <div>
-            <span class="block font-bold text-slateExec-900 text-sm sm:text-base leading-tight">Yusra Rezk Adham</span>
-            <span class="block text-xs text-sage-700 font-medium">Head of Inclusion &amp; SEN Specialist</span>
+            <span data-i18n="brandName" class="block font-bold text-slateExec-900 text-sm sm:text-base leading-tight">Yusra Rezk Adham</span>
+            <span data-i18n="brandRole" class="block text-xs text-sage-700 font-medium">Head of Inclusion &amp; SEN Specialist</span>
           </div>
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-          <a href="#impact" class="hover:text-sage-700 transition-colors">Impact</a>
-          <a href="#philosophy" class="hover:text-sage-700 transition-colors">Leadership</a>
-          <a href="#experience" class="hover:text-sage-700 transition-colors">Experience</a>
-          <a href="#competencies" class="hover:text-sage-700 transition-colors">Competencies</a>
-          <a href="#credentials" class="hover:text-sage-700 transition-colors">Credentials</a>
+        <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-slate-600">
+          <a data-i18n="navImpact" href="#impact" class="hover:text-sage-700 transition-colors">Impact</a>
+          <a data-i18n="navLeadership" href="#philosophy" class="hover:text-sage-700 transition-colors">Leadership</a>
+          <a data-i18n="navExperience" href="#experience" class="hover:text-sage-700 transition-colors">Experience</a>
+          <a data-i18n="navCompetencies" href="#competencies" class="hover:text-sage-700 transition-colors">Competencies</a>
+          <a data-i18n="navCredentials" href="#credentials" class="hover:text-sage-700 transition-colors">Credentials</a>
         </nav>
 
-        <!-- Desktop Actions -->
-        <div class="hidden md:flex items-center gap-3">
-          <button onclick="triggerPrintCV()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slateExec-900 bg-ivory-100 hover:bg-ivory-200 border border-ivory-200 transition-colors flex items-center gap-2">
+        <!-- Desktop Actions + Prominent Language Switcher -->
+        <div class="hidden md:flex items-center gap-2.5">
+          <button type="button" onclick="toggleLanguage()" class="lang-switch-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-sage-800 bg-sage-50 hover:bg-sage-100 border border-sage-200 transition-colors flex items-center gap-1.5" aria-label="Switch Language">
+            <span>🌐</span>
+            <span class="lang-label">عربي</span>
+          </button>
+
+          <a href="CV_Yusra_Adham_EN.pdf" download="CV_Yusra_Adham_EN.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slateExec-900 bg-ivory-100 hover:bg-ivory-200 border border-ivory-200 transition-colors flex items-center gap-2">
             <svg class="w-4 h-4 text-sage-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            Save CV (PDF)
-          </button>
-          <a href="#contact" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-slateExec-900 hover:bg-sage-700 transition-colors">
+            <span data-i18n="downloadCv">Download CV (EN)</span>
+          </a>
+
+          <a data-i18n="navContact" href="#contact" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-slateExec-900 hover:bg-sage-700 transition-colors">
             Contact
           </a>
         </div>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slateExec-900 hover:bg-ivory-100 transition-colors">
-          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <!-- Mobile Language Switcher + Menu Button -->
+        <div class="flex md:hidden items-center gap-2">
+          <button type="button" onclick="toggleLanguage()" class="lang-switch-btn px-3 py-2 rounded-xl text-xs font-bold text-sage-800 bg-sage-50 hover:bg-sage-100 border border-sage-200 transition-colors flex items-center gap-1" aria-label="Switch Language">
+            <span>🌐</span>
+            <span class="lang-label">عربي</span>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="p-2.5 rounded-xl text-slateExec-900 hover:bg-ivory-100 transition-colors">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Mobile Dropdown Menu -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-ivory-200 bg-ivory-50 px-4 pt-3 pb-5 space-y-2">
-      <a href="#impact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateExec-800 hover:bg-ivory-100">Measurable Impact</a>
-      <a href="#philosophy" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateExec-800 hover:bg-ivory-100">Leadership Philosophy</a>
-      <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateExec-800 hover:bg-ivory-100">Career Experience</a>
-      <a href="#competencies" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateExec-800 hover:bg-ivory-100">Core Competencies</a>
-      <a href="#credentials" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateExec-800 hover:bg-ivory-100">Academic Credentials</a>
+      <a data-i18n="mobileImpact" href="#impact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateExec-800 hover:bg-ivory-100">Measurable Impact</a>
+      <a data-i18n="mobileLeadership" href="#philosophy" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateExec-800 hover:bg-ivory-100">Leadership Philosophy</a>
+      <a data-i18n="mobileExperience" href="#experience" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateExec-800 hover:bg-ivory-100">Career Experience</a>
+      <a data-i18n="mobileCompetencies" href="#competencies" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateExec-800 hover:bg-ivory-100">Core Competencies</a>
+      <a data-i18n="mobileCredentials" href="#credentials" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateExec-800 hover:bg-ivory-100">Academic Credentials</a>
       <div class="pt-3 flex flex-col sm:flex-row gap-2.5 border-t border-ivory-200">
-        <button onclick="triggerPrintCV()" class="w-full py-3 rounded-xl text-sm font-semibold text-slateExec-900 bg-ivory-100 border border-ivory-200 flex items-center justify-center gap-2">
-          Save Executive CV (PDF)
-        </button>
-        <a href="#contact" class="mobile-link w-full py-3 rounded-xl text-sm font-semibold text-white bg-slateExec-900 text-center">
+        <a href="CV_Yusra_Adham_EN.pdf" download="CV_Yusra_Adham_EN.pdf" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl text-sm font-semibold text-slateExec-900 bg-ivory-100 border border-ivory-200 flex items-center justify-center gap-2">
+          <span data-i18n="downloadCv">Download CV (EN)</span>
+        </a>
+        <a data-i18n="scheduleConsultation" href="#contact" class="mobile-link w-full py-3 rounded-xl text-sm font-semibold text-white bg-slateExec-900 text-center">
           Schedule Consultation
         </a>
       </div>
@@ -183,30 +205,30 @@
           <!-- Executive Role Badge -->
           <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-50 border border-sage-100 text-sage-800 text-xs sm:text-sm font-semibold">
             <span class="w-2 h-2 rounded-full bg-sage-600"></span>
-            <span>Head of Inclusion &amp; Special Education Specialist (SENCO)</span>
-            <span class="text-sage-600">•</span>
-            <span>United Arab Emirates</span>
+            <span data-i18n="heroBadgeRole">Head of Inclusion &amp; Special Education Specialist (SENCO)</span>
+            <span class="text-sage-600">&bull;</span>
+            <span data-i18n="heroBadgeCountry">United Arab Emirates</span>
           </div>
 
           <!-- Name & Title -->
           <div class="space-y-3">
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slateExec-900 tracking-tight leading-[1.12]">
+            <h1 data-i18n="heroName" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slateExec-900 tracking-tight leading-[1.15]">
               Yusra Rezk Adham
             </h1>
-            <p class="font-serif italic text-lg sm:text-2xl text-sage-700 font-medium">
+            <p data-i18n="heroSubtitle" class="font-serif italic text-lg sm:text-2xl text-sage-700 font-medium">
               Inclusive Education Leadership &bull; Autism &amp; Down Syndrome Specialist
             </p>
           </div>
 
           <!-- Executive Summary -->
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+          <p data-i18n="heroSummary" class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
             Accomplished Special Education Leader with <strong class="font-semibold text-slateExec-900">7+ years of experience</strong> spearheading school-wide inclusion frameworks, designing data-driven Individualized Education Plans (IEPs), and mentoring multidisciplinary teams across American and international schools in the UAE.
           </p>
 
           <!-- Primary CTA Row -->
           <div class="pt-2 flex flex-wrap items-center gap-3.5 no-print">
             <a href="#contact" class="px-6 py-3.5 rounded-xl bg-slateExec-900 hover:bg-sage-700 text-white font-semibold text-sm sm:text-base transition-colors shadow-sm flex items-center gap-2">
-              <span>Discuss Leadership Opportunities</span>
+              <span data-i18n="ctaLeadership">Discuss Leadership Opportunities</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
@@ -216,15 +238,15 @@
               <svg class="w-4 h-4 text-sage-700" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
               </svg>
-              <span>WhatsApp Direct</span>
+              <span data-i18n="ctaWhatsapp">WhatsApp Direct</span>
             </a>
 
-            <button onclick="triggerPrintCV()" class="px-5 py-3.5 rounded-xl bg-white hover:bg-ivory-100 text-slateExec-800 border border-ivory-200 font-semibold text-sm sm:text-base transition-colors flex items-center gap-2">
+            <a href="CV_Yusra_Adham_EN.pdf" download="CV_Yusra_Adham_EN.pdf" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-white hover:bg-ivory-100 text-slateExec-800 border border-ivory-200 font-semibold text-sm sm:text-base transition-colors flex items-center gap-2">
               <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <span>Download / Print CV</span>
-            </button>
+              <span data-i18n="downloadCvFull">Download CV (PDF)</span>
+            </a>
           </div>
         </div>
 
@@ -233,39 +255,39 @@
           <div class="bg-white rounded-2xl border border-ivory-200 p-6 sm:p-7 card-shadow space-y-5">
             <div class="flex items-center justify-between border-b border-ivory-200 pb-4">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700">Executive Snapshot</p>
-                <p class="font-arabic text-sm font-semibold text-slateExec-800 mt-0.5" dir="rtl">يسرا رزق أدهم &bull; قيادة الدمج التربوي</p>
+                <p data-i18n="snapshotEyebrow" class="text-xs font-bold uppercase tracking-wider text-sage-700">Executive Snapshot</p>
+                <p data-i18n="snapshotSub" class="text-sm font-semibold text-slateExec-800 mt-0.5">Inclusion &amp; SEN Leadership</p>
               </div>
-              <span class="px-2.5 py-1 rounded-lg bg-sage-50 text-sage-700 text-xs font-bold">UAE Ready</span>
+              <span data-i18n="snapshotBadge" class="px-2.5 py-1 rounded-lg bg-sage-50 text-sage-700 text-xs font-bold">UAE Ready</span>
             </div>
 
             <ul class="space-y-3.5 text-sm">
               <li class="flex items-start gap-3">
                 <span class="w-5 h-5 rounded-full bg-sage-50 text-sage-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">&#10003;</span>
                 <div>
-                  <span class="block font-semibold text-slateExec-900">Target Leadership Roles</span>
-                  <span class="text-slate-600">Head of Inclusion, SEN Coordinator (SENCO), Inclusion Lead</span>
+                  <span data-i18n="snapRoleLabel" class="block font-semibold text-slateExec-900">Target Leadership Roles</span>
+                  <span data-i18n="snapRoleVal" class="text-slate-600">Head of Inclusion, SEN Coordinator (SENCO), Inclusion Lead</span>
                 </div>
               </li>
               <li class="flex items-start gap-3">
                 <span class="w-5 h-5 rounded-full bg-sage-50 text-sage-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">&#10003;</span>
                 <div>
-                  <span class="block font-semibold text-slateExec-900">Preferred Emirates</span>
-                  <span class="text-slate-600">Sharjah, Ajman &amp; Dubai (American &amp; International Curricula)</span>
+                  <span data-i18n="snapLocLabel" class="block font-semibold text-slateExec-900">Preferred Emirates</span>
+                  <span data-i18n="snapLocVal" class="text-slate-600">Sharjah, Ajman &amp; Dubai (American &amp; International Curricula)</span>
                 </div>
               </li>
               <li class="flex items-start gap-3">
                 <span class="w-5 h-5 rounded-full bg-sage-50 text-sage-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">&#10003;</span>
                 <div>
-                  <span class="block font-semibold text-slateExec-900">Academic Foundation</span>
-                  <span class="text-slate-600">B.A. Special Education + 2 Postgraduate Diplomas</span>
+                  <span data-i18n="snapEduLabel" class="block font-semibold text-slateExec-900">Academic Foundation</span>
+                  <span data-i18n="snapEduVal" class="text-slate-600">B.A. Special Education + 2 Postgraduate Diplomas</span>
                 </div>
               </li>
               <li class="flex items-start gap-3">
                 <span class="w-5 h-5 rounded-full bg-sage-50 text-sage-700 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">&#10003;</span>
                 <div>
-                  <span class="block font-semibold text-slateExec-900">Direct Contact</span>
-                  <a href="tel:+971505046872" class="text-sage-700 font-semibold hover:underline">+971 50 504 6872</a>
+                  <span data-i18n="snapPhoneLabel" class="block font-semibold text-slateExec-900">Direct Contact</span>
+                  <a href="tel:+971505046872" dir="ltr" class="text-sage-700 font-semibold hover:underline inline-block">+971 50 504 6872</a>
                 </div>
               </li>
             </ul>
@@ -280,10 +302,10 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-goldAccent-500">Evidence-Based Outcomes</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Measurable Department &amp; Student Impact</h2>
+          <span data-i18n="impactEyebrow" class="text-xs font-bold uppercase tracking-widest text-goldAccent-500">Evidence-Based Outcomes</span>
+          <h2 data-i18n="impactHeading" class="text-2xl sm:text-3xl font-bold text-white mt-1">Measurable Department &amp; Student Impact</h2>
         </div>
-        <p class="text-sm text-slate-300 max-w-md">
+        <p data-i18n="impactSub" class="text-sm text-slate-300 max-w-md">
           Accountable leadership grounded in weekly behavioral tracking, structured IEP benchmarks, and collaborative classroom support.
         </p>
       </div>
@@ -292,35 +314,35 @@
         <!-- Metric 1 -->
         <div class="rounded-2xl bg-slateExec-800/80 border border-slate-700/80 p-6">
           <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">80%</div>
-          <div class="text-sm font-semibold text-goldAccent-500 mt-1">Termly IEP Goal Attainment</div>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-            Achieved across 30+ Students of Determination through structured, data-driven intervention cycles.
+          <div data-i18n="metric1Title" class="text-sm font-semibold text-goldAccent-500 mt-1">Termly IEP Goal Attainment</div>
+          <p data-i18n="metric1Desc" class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+            Achieved across 30 Students of Determination through structured, data-driven intervention cycles.
           </p>
         </div>
 
         <!-- Metric 2 -->
         <div class="rounded-2xl bg-slateExec-800/80 border border-slate-700/80 p-6">
           <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">35%</div>
-          <div class="text-sm font-semibold text-goldAccent-500 mt-1">Reduction in Challenging Behaviors</div>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+          <div data-i18n="metric2Title" class="text-sm font-semibold text-goldAccent-500 mt-1">Reduction in Challenging Behaviors</div>
+          <p data-i18n="metric2Desc" class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
             Delivered via Positive Behavior Support (PBS) systems, functional assessments, and consistent reinforcement.
           </p>
         </div>
 
         <!-- Metric 3 -->
         <div class="rounded-2xl bg-slateExec-800/80 border border-slate-700/80 p-6">
-          <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">7+ Yrs</div>
-          <div class="text-sm font-semibold text-goldAccent-500 mt-1">Inclusive Education Leadership</div>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
-            Progressive leadership across American and Egyptian schools in the UAE, mentoring teachers and LSAs.
+          <div data-i18n="metric3Num" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">7+ Yrs</div>
+          <div data-i18n="metric3Title" class="text-sm font-semibold text-goldAccent-500 mt-1">Inclusive Education Experience</div>
+          <p data-i18n="metric3Desc" class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+            Progressive leadership across American and Egyptian schools in the UAE, mentoring teachers and support staff.
           </p>
         </div>
 
         <!-- Metric 4 -->
         <div class="rounded-2xl bg-slateExec-800/80 border border-slate-700/80 p-6">
           <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">110+</div>
-          <div class="text-sm font-semibold text-goldAccent-500 mt-1">Students Guided to Independence</div>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+          <div data-i18n="metric4Title" class="text-sm font-semibold text-goldAccent-500 mt-1">Students Guided to Independence</div>
+          <p data-i18n="metric4Desc" class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
             Supported across early intervention, inclusive mainstream classrooms, and individualized scaffolding plans.
           </p>
         </div>
@@ -332,9 +354,9 @@
   <section id="philosophy" class="py-16 sm:py-20 bg-ivory-100/70 border-b border-ivory-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-sage-700">Department Governance</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slateExec-900 mt-1">How I Lead a School-Wide Inclusion Department</h2>
-        <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+        <span data-i18n="philEyebrow" class="text-xs font-bold uppercase tracking-widest text-sage-700">Department Governance</span>
+        <h2 data-i18n="philHeading" class="text-2xl sm:text-3xl font-bold text-slateExec-900 mt-1">How I Lead a School-Wide Inclusion Department</h2>
+        <p data-i18n="philSub" class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
           Effective inclusion moves beyond isolated pull-out sessions. My leadership framework embeds sustainable, inspection-ready support across every classroom.
         </p>
       </div>
@@ -345,8 +367,8 @@
           <div class="w-11 h-11 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center font-bold text-lg mb-5">
             01
           </div>
-          <h3 class="text-lg font-bold text-slateExec-900">IEP Governance &amp; Inspection Readiness</h3>
-          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+          <h3 data-i18n="pillar1Title" class="text-lg font-bold text-slateExec-900">IEP Governance &amp; Inspection Readiness</h3>
+          <p data-i18n="pillar1Desc" class="text-sm text-slate-600 mt-2.5 leading-relaxed">
             Establishing standardized screening, SMART IEP documentation, and weekly progress tracking aligned with UAE Ministry of Education (MOE) and SPEA school inspection frameworks.
           </p>
         </div>
@@ -356,8 +378,8 @@
           <div class="w-11 h-11 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center font-bold text-lg mb-5">
             02
           </div>
-          <h3 class="text-lg font-bold text-slateExec-900">Teacher Coaching &amp; Co-Teaching</h3>
-          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+          <h3 data-i18n="pillar2Title" class="text-lg font-bold text-slateExec-900">Teacher Coaching &amp; Co-Teaching</h3>
+          <p data-i18n="pillar2Desc" class="text-sm text-slate-600 mt-2.5 leading-relaxed">
             Empowering homeroom teachers and Learning Support Assistants (LSAs) through practical PD workshops, curriculum differentiation templates, and assistive technology integration.
           </p>
         </div>
@@ -367,8 +389,8 @@
           <div class="w-11 h-11 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center font-bold text-lg mb-5">
             03
           </div>
-          <h3 class="text-lg font-bold text-slateExec-900">Multidisciplinary &amp; Family Alignment</h3>
-          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+          <h3 data-i18n="pillar3Title" class="text-lg font-bold text-slateExec-900">Multidisciplinary &amp; Family Alignment</h3>
+          <p data-i18n="pillar3Desc" class="text-sm text-slate-600 mt-2.5 leading-relaxed">
             Coordinating seamlessly with Speech &amp; Language Pathologists, Occupational Therapists, and parents to ensure consistent behavioral and academic strategies at school and home.
           </p>
         </div>
@@ -380,61 +402,61 @@
   <section id="experience" class="py-16 sm:py-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-sage-700">Career Progression</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slateExec-900 mt-1">Leadership &amp; Special Education Experience</h2>
+        <span data-i18n="expEyebrow" class="text-xs font-bold uppercase tracking-widest text-sage-700">Career Progression</span>
+        <h2 data-i18n="expHeading" class="text-2xl sm:text-3xl font-bold text-slateExec-900 mt-1">Leadership &amp; Special Education Experience</h2>
       </div>
 
-      <div class="relative border-l-2 border-sage-100 ml-3 sm:ml-4 space-y-10">
+      <div class="relative border-l-2 rtl:border-l-0 rtl:border-r-2 border-sage-100 ml-3 sm:ml-4 rtl:ml-0 rtl:mr-3 sm:rtl:mr-4 space-y-10">
         <!-- Role 1 -->
-        <div class="relative pl-7 sm:pl-10">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sage-600 ring-4 ring-ivory-50"></span>
+        <div class="relative pl-7 sm:pl-10 rtl:pl-0 rtl:pr-7 sm:rtl:pr-10">
+          <span class="absolute -left-[9px] rtl:left-auto rtl:-right-[9px] top-1.5 w-4 h-4 rounded-full bg-sage-600 ring-4 ring-ivory-50"></span>
           <div class="bg-white rounded-2xl border border-ivory-200 p-6 sm:p-8 card-shadow">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-lg bg-sage-50 text-sage-700 text-xs font-bold">2024 – Present</span>
-              <span class="text-xs font-semibold text-slate-500">United Arab Emirates &bull; American Curriculum</span>
+              <span data-i18n="role1Date" class="px-3 py-1 rounded-lg bg-sage-50 text-sage-700 text-xs font-bold">2024 – Present</span>
+              <span data-i18n="role1Tag" class="text-xs font-semibold text-slate-500">United Arab Emirates &bull; American Curriculum</span>
             </div>
-            <h3 class="text-xl font-bold text-slateExec-900">Special Education Lead / Inclusion Coordinator</h3>
-            <p class="text-sm font-semibold text-sage-700 mt-0.5">Al Shu'la American School</p>
-            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 list-disc pl-5 leading-relaxed">
-              <li>Spearheaded the design, execution, and weekly progress monitoring of Individualized Education Plans (IEPs) for <strong>30+ Students of Determination</strong> (Autism Spectrum &amp; Down Syndrome), achieving an <strong>80% termly goal attainment rate</strong>.</li>
-              <li>Guided general education faculty and support staff in curriculum modification, differentiated instruction, and educational/assistive technology integration.</li>
-              <li>Reduced challenging classroom behaviors by <strong>35%</strong> through structured Positive Behavior Support (PBS) systems and weekly behavioral data analysis.</li>
-              <li>Maintained comprehensive inclusion case files and progress reports aligned with UAE school quality and inspection requirements.</li>
+            <h3 data-i18n="role1Title" class="text-xl font-bold text-slateExec-900">Special Education Lead / Inclusion Coordinator</h3>
+            <p data-i18n="role1Org" class="text-sm font-semibold text-sage-700 mt-0.5">Al Shu'la American School</p>
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 list-disc pl-5 rtl:pl-0 rtl:pr-5 leading-relaxed">
+              <li data-i18n="role1B1">Spearheaded the design, execution, and weekly progress monitoring of Individualized Education Plans (IEPs) for 30 Students of Determination (Autism Spectrum &amp; Down Syndrome), achieving an 80% termly goal attainment rate.</li>
+              <li data-i18n="role1B2">Guided general education faculty and support staff in curriculum modification, differentiated instruction, and educational/assistive technology integration.</li>
+              <li data-i18n="role1B3">Reduced challenging classroom behaviors by 35% through structured Positive Behavior Support (PBS) systems and weekly behavioral data analysis.</li>
+              <li data-i18n="role1B4">Maintained comprehensive inclusion case files and progress reports aligned with UAE school quality and inspection requirements.</li>
             </ul>
           </div>
         </div>
 
         <!-- Role 2 -->
-        <div class="relative pl-7 sm:pl-10">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slateExec-800 ring-4 ring-ivory-50"></span>
+        <div class="relative pl-7 sm:pl-10 rtl:pl-0 rtl:pr-7 sm:rtl:pr-10">
+          <span class="absolute -left-[9px] rtl:left-auto rtl:-right-[9px] top-1.5 w-4 h-4 rounded-full bg-slateExec-800 ring-4 ring-ivory-50"></span>
           <div class="bg-white rounded-2xl border border-ivory-200 p-6 sm:p-8 card-shadow">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-bold">2022 – 2024</span>
-              <span class="text-xs font-semibold text-slate-500">Inclusive School Environment</span>
+              <span data-i18n="role2Date" class="px-3 py-1 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-bold">2022 – 2024</span>
+              <span data-i18n="role2Tag" class="text-xs font-semibold text-slate-500">Inclusive School Environment</span>
             </div>
-            <h3 class="text-xl font-bold text-slateExec-900">Special Education Specialist</h3>
-            <p class="text-sm font-semibold text-sage-700 mt-0.5">Sudanese Egyptian School</p>
-            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 list-disc pl-5 leading-relaxed">
-              <li>Directed individualized academic and behavioral intervention plans for <strong>20 Students of Determination</strong> within an inclusive mainstream setting.</li>
-              <li>Chaired regular parent progress reviews and multidisciplinary case conferences to align home and classroom support strategies.</li>
-              <li>Designed adapted instructional materials and sensory-friendly learning routines to strengthen student engagement and retention.</li>
+            <h3 data-i18n="role2Title" class="text-xl font-bold text-slateExec-900">Special Education Specialist</h3>
+            <p data-i18n="role2Org" class="text-sm font-semibold text-sage-700 mt-0.5">Sudanese Egyptian School</p>
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 list-disc pl-5 rtl:pl-0 rtl:pr-5 leading-relaxed">
+              <li data-i18n="role2B1">Directed individualized academic and behavioral intervention plans for 20 Students of Determination within an inclusive mainstream setting.</li>
+              <li data-i18n="role2B2">Chaired regular parent progress reviews and multidisciplinary case conferences to align home and classroom support strategies.</li>
+              <li data-i18n="role2B3">Designed adapted instructional materials and sensory-friendly learning routines to strengthen student engagement and retention.</li>
             </ul>
           </div>
         </div>
 
         <!-- Role 3 -->
-        <div class="relative pl-7 sm:pl-10">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-ivory-50"></span>
+        <div class="relative pl-7 sm:pl-10 rtl:pl-0 rtl:pr-7 sm:rtl:pr-10">
+          <span class="absolute -left-[9px] rtl:left-auto rtl:-right-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-ivory-50"></span>
           <div class="bg-white rounded-2xl border border-ivory-200 p-6 sm:p-8 card-shadow">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-lg bg-ivory-100 text-slate-700 text-xs font-bold">2019 – 2022</span>
-              <span class="text-xs font-semibold text-slate-500">Learning Support &amp; Independence</span>
+              <span data-i18n="role3Date" class="px-3 py-1 rounded-lg bg-ivory-100 text-slate-700 text-xs font-bold">2019 – 2022</span>
+              <span data-i18n="role3Tag" class="text-xs font-semibold text-slate-500">Learning Support &amp; Independence</span>
             </div>
-            <h3 class="text-xl font-bold text-slateExec-900">Learning Support Specialist</h3>
-            <p class="text-sm font-semibold text-sage-700 mt-0.5">Sudanese Egyptian School</p>
-            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 list-disc pl-5 leading-relaxed">
-              <li>Supported <strong>60+ students</strong> through structured task analysis, gradual fading of prompts, and targeted skill-building to foster independent learning.</li>
-              <li>Tracked daily academic milestones and behavioral observations to inform teacher planning and termly evaluations.</li>
+            <h3 data-i18n="role3Title" class="text-xl font-bold text-slateExec-900">Learning Support Specialist</h3>
+            <p data-i18n="role3Org" class="text-sm font-semibold text-sage-700 mt-0.5">Sudanese Egyptian School</p>
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 list-disc pl-5 rtl:pl-0 rtl:pr-5 leading-relaxed">
+              <li data-i18n="role3B1">Supported approximately 60 students through structured task analysis, gradual fading of prompts, and targeted skill-building to foster independent learning.</li>
+              <li data-i18n="role3B2">Tracked daily academic milestones and behavioral observations to inform teacher planning and termly evaluations.</li>
             </ul>
           </div>
         </div>
@@ -446,8 +468,8 @@
   <section id="competencies" class="py-16 sm:py-20 bg-ivory-100/70 border-y border-ivory-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-sage-700">Executive Capabilities</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slateExec-900 mt-1">Core Inclusion &amp; Clinical Competencies</h2>
+        <span data-i18n="compEyebrow" class="text-xs font-bold uppercase tracking-widest text-sage-700">Executive Capabilities</span>
+        <h2 data-i18n="compHeading" class="text-2xl sm:text-3xl font-bold text-slateExec-900 mt-1">Core Inclusion &amp; Clinical Competencies</h2>
       </div>
 
       <div class="grid sm:grid-cols-2 gap-6">
@@ -455,13 +477,13 @@
         <div class="bg-white rounded-2xl border border-ivory-200 p-6 sm:p-7 card-shadow">
           <h3 class="text-base sm:text-lg font-bold text-slateExec-900 flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-sage-600"></span>
-            Inclusion Governance &amp; Policy
+            <span data-i18n="comp1Title">Inclusion Governance &amp; Policy</span>
           </h3>
           <div class="mt-4 flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">School-Wide Inclusion Policy</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">SENCO Department Coordination</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">SPEA &amp; MOE Inspection Readiness</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Faculty PD Workshops</span>
+            <span data-i18n="comp1T1" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">School-Wide Inclusion Policy</span>
+            <span data-i18n="comp1T2" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">SENCO Department Coordination</span>
+            <span data-i18n="comp1T3" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">SPEA &amp; MOE Inspection Readiness</span>
+            <span data-i18n="comp1T4" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Faculty PD Workshops</span>
           </div>
         </div>
 
@@ -469,13 +491,13 @@
         <div class="bg-white rounded-2xl border border-ivory-200 p-6 sm:p-7 card-shadow">
           <h3 class="text-base sm:text-lg font-bold text-slateExec-900 flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-sage-600"></span>
-            IEP &amp; Curriculum Strategy
+            <span data-i18n="comp2Title">IEP &amp; Curriculum Strategy</span>
           </h3>
           <div class="mt-4 flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">IEP Design &amp; Benchmarking</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Curriculum Modification</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Differentiated Instruction</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Assistive Technology Integration</span>
+            <span data-i18n="comp2T1" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">IEP Design &amp; Benchmarking</span>
+            <span data-i18n="comp2T2" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Curriculum Modification</span>
+            <span data-i18n="comp2T3" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Differentiated Instruction</span>
+            <span data-i18n="comp2T4" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Assistive Technology Integration</span>
           </div>
         </div>
 
@@ -483,13 +505,13 @@
         <div class="bg-white rounded-2xl border border-ivory-200 p-6 sm:p-7 card-shadow">
           <h3 class="text-base sm:text-lg font-bold text-slateExec-900 flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-goldAccent-500"></span>
-            Behavioral &amp; Clinical Assessment
+            <span data-i18n="comp3Title">Behavioral &amp; Clinical Assessment</span>
           </h3>
           <div class="mt-4 flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Functional Behavior Assessment (FBA)</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Positive Behavior Support (PBS)</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Task Analysis &amp; Scaffolding</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Weekly Data Analytics</span>
+            <span data-i18n="comp3T1" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Functional Behavior Assessment (FBA)</span>
+            <span data-i18n="comp3T2" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Positive Behavior Support (PBS)</span>
+            <span data-i18n="comp3T3" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Task Analysis &amp; Scaffolding</span>
+            <span data-i18n="comp3T4" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Weekly Data Analytics</span>
           </div>
         </div>
 
@@ -497,13 +519,13 @@
         <div class="bg-white rounded-2xl border border-ivory-200 p-6 sm:p-7 card-shadow">
           <h3 class="text-base sm:text-lg font-bold text-slateExec-900 flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-goldAccent-500"></span>
-            Multidisciplinary &amp; Family Leadership
+            <span data-i18n="comp4Title">Multidisciplinary &amp; Family Leadership</span>
           </h3>
           <div class="mt-4 flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Leading LSA &amp; Support Teams</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Speech &amp; OT Coordination</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Parent Advocacy &amp; Coaching</span>
-            <span class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Autism &amp; Down Syndrome Care</span>
+            <span data-i18n="comp4T1" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Leading LSA &amp; Support Teams</span>
+            <span data-i18n="comp4T2" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Speech &amp; OT Coordination</span>
+            <span data-i18n="comp4T3" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Parent Advocacy &amp; Coaching</span>
+            <span data-i18n="comp4T4" class="px-3 py-1.5 rounded-lg bg-ivory-100 text-slateExec-800 text-xs font-medium">Autism &amp; Down Syndrome Care</span>
           </div>
         </div>
       </div>
@@ -517,36 +539,36 @@
         <!-- Education Column -->
         <div class="lg:col-span-6 space-y-6">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-sage-700">Academic Background</span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slateExec-900 mt-1">Degrees &amp; Diplomas</h2>
+            <span data-i18n="eduEyebrow" class="text-xs font-bold uppercase tracking-widest text-sage-700">Academic Background</span>
+            <h2 data-i18n="eduHeading" class="text-2xl sm:text-3xl font-bold text-slateExec-900 mt-1">Degrees &amp; Diplomas</h2>
           </div>
 
           <div class="space-y-4">
             <div class="bg-white rounded-2xl border border-ivory-200 p-5 card-shadow">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-sage-700">2022</span>
-                <span class="text-xs text-slate-500">Postgraduate</span>
+                <span data-i18n="deg1Tag" class="text-xs text-slate-500">Postgraduate</span>
               </div>
-              <h3 class="text-base font-bold text-slateExec-900 mt-1">Postgraduate Diploma in Special Education</h3>
-              <p class="text-sm text-slate-600 mt-0.5">Advanced Specialization in Inclusive Pedagogy &amp; Intervention</p>
+              <h3 data-i18n="deg1Title" class="text-base font-bold text-slateExec-900 mt-1">Diploma in Special Education</h3>
+              <p data-i18n="deg1Sub" class="text-sm text-slate-600 mt-0.5">Advanced Specialization in Inclusive Pedagogy &amp; Intervention</p>
             </div>
 
             <div class="bg-white rounded-2xl border border-ivory-200 p-5 card-shadow">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-sage-700">2022</span>
-                <span class="text-xs text-slate-500">Specialized Diploma</span>
+                <span data-i18n="deg2Tag" class="text-xs text-slate-500">Specialized Diploma</span>
               </div>
-              <h3 class="text-base font-bold text-slateExec-900 mt-1">Diploma in Cognitive &amp; Math Skills Development</h3>
-              <p class="text-sm text-slate-600 mt-0.5">UC Math Program</p>
+              <h3 data-i18n="deg2Title" class="text-base font-bold text-slateExec-900 mt-1">UC Math Skills Development Diploma</h3>
+              <p data-i18n="deg2Sub" class="text-sm text-slate-600 mt-0.5">Cognitive &amp; Mathematical Skill Building Program</p>
             </div>
 
             <div class="bg-white rounded-2xl border border-ivory-200 p-5 card-shadow">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-sage-700">2019</span>
-                <span class="text-xs text-slate-500">Bachelor's Degree</span>
+                <span data-i18n="deg3Tag" class="text-xs text-slate-500">Bachelor's Degree</span>
               </div>
-              <h3 class="text-base font-bold text-slateExec-900 mt-1">B.A. in Special Education</h3>
-              <p class="text-sm text-slate-600 mt-0.5">Alexandria University</p>
+              <h3 data-i18n="deg3Title" class="text-base font-bold text-slateExec-900 mt-1">B.A. in Special Education</h3>
+              <p data-i18n="deg3Sub" class="text-sm text-slate-600 mt-0.5">Alexandria University</p>
             </div>
           </div>
         </div>
@@ -554,32 +576,36 @@
         <!-- Certifications & Languages Column -->
         <div class="lg:col-span-6 space-y-6">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-sage-700">Continuous Development</span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slateExec-900 mt-1">Certifications &amp; Languages</h2>
+            <span data-i18n="certEyebrow" class="text-xs font-bold uppercase tracking-widest text-sage-700">Continuous Development</span>
+            <h2 data-i18n="certHeading" class="text-2xl sm:text-3xl font-bold text-slateExec-900 mt-1">Training &amp; Languages</h2>
           </div>
 
           <div class="bg-white rounded-2xl border border-ivory-200 p-6 card-shadow space-y-4">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-slateExec-800">Specialized Clinical &amp; Educational Training</h3>
+            <h3 data-i18n="certCardTitle" class="text-sm font-bold uppercase tracking-wider text-slateExec-800">Specialized Courses &amp; Training</h3>
             <ul class="space-y-3 text-sm text-slate-700">
-              <li class="flex items-center justify-between border-b border-ivory-100 pb-2">
-                <span>Learning Difficulties Support &amp; Intervention</span>
-                <span class="text-xs font-semibold text-sage-700">2023</span>
+              <li class="flex items-center justify-between gap-3 border-b border-ivory-100 pb-2">
+                <span data-i18n="cert1">Learning Difficulties Support</span>
+                <span data-i18n="cert1Date" class="text-xs font-semibold text-sage-700 shrink-0">March 2023</span>
               </li>
-              <li class="flex items-center justify-between border-b border-ivory-100 pb-2">
-                <span>Montessori Educational Methodology</span>
-                <span class="text-xs font-semibold text-sage-700">2020</span>
+              <li class="flex items-center justify-between gap-3 border-b border-ivory-100 pb-2">
+                <span data-i18n="cert2">Montessori Educational Method</span>
+                <span data-i18n="cert2Date" class="text-xs font-semibold text-sage-700 shrink-0">December 2020</span>
               </li>
-              <li class="flex items-center justify-between border-b border-ivory-100 pb-2">
-                <span>Speech &amp; Language Therapy Foundations</span>
-                <span class="text-xs font-semibold text-slate-500">Certified</span>
+              <li class="flex items-center justify-between gap-3 border-b border-ivory-100 pb-2">
+                <span data-i18n="cert3">Speech &amp; Language Therapy</span>
+                <span data-i18n="certCertified" class="text-xs font-semibold text-slate-500 shrink-0">Certified</span>
               </li>
-              <li class="flex items-center justify-between border-b border-ivory-100 pb-2">
-                <span>Behavior Modification &amp; Classroom Management</span>
-                <span class="text-xs font-semibold text-slate-500">Certified</span>
+              <li class="flex items-center justify-between gap-3 border-b border-ivory-100 pb-2">
+                <span data-i18n="cert4">Special Education Fundamentals</span>
+                <span data-i18n="certCertified" class="text-xs font-semibold text-slate-500 shrink-0">Certified</span>
               </li>
-              <li class="flex items-center justify-between">
-                <span>Early Childhood Education &amp; Special Education Fundamentals</span>
-                <span class="text-xs font-semibold text-sage-700">2019</span>
+              <li class="flex items-center justify-between gap-3 border-b border-ivory-100 pb-2">
+                <span data-i18n="cert5">Behavior Modification &amp; Management</span>
+                <span data-i18n="certCertified" class="text-xs font-semibold text-slate-500 shrink-0">Certified</span>
+              </li>
+              <li class="flex items-center justify-between gap-3">
+                <span data-i18n="cert6">Early Childhood Education</span>
+                <span data-i18n="cert6Date" class="text-xs font-semibold text-sage-700 shrink-0">April 2019</span>
               </li>
             </ul>
           </div>
@@ -587,14 +613,14 @@
           <!-- Languages Card -->
           <div class="bg-sage-50 rounded-2xl border border-sage-100 p-6 grid sm:grid-cols-2 gap-4">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Arabic</span>
-              <p class="text-base font-bold text-slateExec-900 mt-0.5">Native Proficiency</p>
-              <p class="text-xs text-slate-600 mt-0.5">Parent advocacy, policy &amp; instruction</p>
+              <span data-i18n="langArLabel" class="text-xs font-bold uppercase tracking-wider text-sage-700">Arabic</span>
+              <p data-i18n="langArVal" class="text-base font-bold text-slateExec-900 mt-0.5">Native Proficiency</p>
+              <p data-i18n="langArDesc" class="text-xs text-slate-600 mt-0.5">Parent partnership, policy &amp; instruction</p>
             </div>
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-sage-700">English</span>
-              <p class="text-base font-bold text-slateExec-900 mt-0.5">Professional Working Proficiency</p>
-              <p class="text-xs text-slate-600 mt-0.5">IEP authoring, reporting &amp; school leadership</p>
+              <span data-i18n="langEnLabel" class="text-xs font-bold uppercase tracking-wider text-sage-700">English</span>
+              <p data-i18n="langEnVal" class="text-base font-bold text-slateExec-900 mt-0.5">Professional Working Proficiency</p>
+              <p data-i18n="langEnDesc" class="text-xs text-slate-600 mt-0.5">IEP authoring, reporting &amp; school leadership</p>
             </div>
           </div>
         </div>
@@ -609,10 +635,10 @@
         <!-- Left Contact Details -->
         <div class="lg:col-span-5 space-y-6">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-goldAccent-500">Connect Directly</span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Ready to Lead Your School's Inclusion Vision</h2>
-            <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
-              Available for <strong class="text-white">Head of Inclusion / SEN Coordinator</strong> appointments and consultations across <strong class="text-white">Sharjah, Ajman, and Dubai</strong>.
+            <span data-i18n="contactEyebrow" class="text-xs font-bold uppercase tracking-widest text-goldAccent-500">Connect Directly</span>
+            <h2 data-i18n="contactHeading" class="text-2xl sm:text-3xl font-bold text-white mt-1">Ready to Lead Your School's Inclusion Vision</h2>
+            <p data-i18n="contactSub" class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+              Available for Head of Inclusion / SEN Coordinator appointments and consultations across Sharjah, Ajman, and Dubai.
             </p>
           </div>
 
@@ -625,8 +651,8 @@
                 </svg>
               </div>
               <div>
-                <span class="block text-xs text-slate-400">Direct Phone (UAE)</span>
-                <span class="block text-base font-bold text-white">+971 50 504 6872</span>
+                <span data-i18n="phoneCardLabel" class="block text-xs text-slate-400">Direct Phone (UAE)</span>
+                <span dir="ltr" class="block text-base font-bold text-white">+971 50 504 6872</span>
               </div>
             </a>
 
@@ -638,17 +664,17 @@
                 </svg>
               </div>
               <div>
-                <span class="block text-xs text-slate-400">Instant Messaging</span>
-                <span class="block text-base font-bold text-white">Message via WhatsApp</span>
+                <span data-i18n="waCardLabel" class="block text-xs text-slate-400">Instant Messaging</span>
+                <span data-i18n="waCardValue" class="block text-base font-bold text-white">Message via WhatsApp</span>
               </div>
             </a>
 
             <!-- Copy Phone Utility -->
-            <button onclick="copyPhoneNumber()" class="w-full py-3 px-4 rounded-xl bg-slateExec-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors flex items-center justify-center gap-2">
+            <button type="button" onclick="copyPhoneNumber()" class="w-full py-3 px-4 rounded-xl bg-slateExec-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors flex items-center justify-center gap-2">
               <svg class="w-4 h-4 text-goldAccent-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
-              <span>Copy Phone Number (+971 50 504 6872)</span>
+              <span data-i18n="copyPhoneBtn">Copy Phone Number (+971 50 504 6872)</span>
             </button>
           </div>
         </div>
@@ -657,37 +683,37 @@
         <div class="lg:col-span-7">
           <form id="inquiryForm" class="bg-white text-slateExec-900 rounded-2xl p-6 sm:p-8 shadow-lg space-y-5">
             <div>
-              <h3 class="text-lg sm:text-xl font-bold text-slateExec-900">Send a Direct School / Leadership Inquiry</h3>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1">Fill in your details below to launch a pre-formatted WhatsApp message directly to Ms. Yusra.</p>
+              <h3 data-i18n="formTitle" class="text-lg sm:text-xl font-bold text-slateExec-900">Send a Direct School / Leadership Inquiry</h3>
+              <p data-i18n="formSub" class="text-xs sm:text-sm text-slate-500 mt-1">Fill in your details below to launch a pre-formatted WhatsApp message directly to Ms. Yusra.</p>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label for="senderName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Name / Title</label>
+                <label data-i18n="formNameLabel" for="senderName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Name / Title</label>
                 <input id="senderName" type="text" required placeholder="e.g., Principal / HR Director" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-200 text-sm focus:outline-none focus:border-sage-600" />
               </div>
               <div>
-                <label for="schoolName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">School / Organization</label>
+                <label data-i18n="formSchoolLabel" for="schoolName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">School / Organization</label>
                 <input id="schoolName" type="text" required placeholder="e.g., International School, Sharjah" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-200 text-sm focus:outline-none focus:border-sage-600" />
               </div>
             </div>
 
             <div>
-              <label for="inquiryType" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Inquiry Focus</label>
+              <label data-i18n="formFocusLabel" for="inquiryType" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Inquiry Focus</label>
               <select id="inquiryType" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-200 text-sm focus:outline-none focus:border-sage-600">
-                <option value="Head of Inclusion / SENCO Leadership Role">Head of Inclusion / SENCO Leadership Role</option>
-                <option value="Special Education Specialist Position">Special Education Specialist Position</option>
-                <option value="Inclusion Program Consultation">Inclusion Program Consultation</option>
+                <option data-i18n="optHead" value="Head of Inclusion / SENCO Leadership Role">Head of Inclusion / SENCO Leadership Role</option>
+                <option data-i18n="optSpec" value="Special Education Specialist Position">Special Education Specialist Position</option>
+                <option data-i18n="optConsult" value="Inclusion Program Consultation">Inclusion Program Consultation</option>
               </select>
             </div>
 
             <div>
-              <label for="inquiryMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Brief Message</label>
+              <label data-i18n="formMsgLabel" for="inquiryMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Brief Message</label>
               <textarea id="inquiryMessage" rows="3" required placeholder="Share interview availability, school location, or role details..." class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-200 text-sm focus:outline-none focus:border-sage-600"></textarea>
             </div>
 
             <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-sage-700 hover:bg-sage-800 text-white font-semibold text-sm sm:text-base transition-colors flex items-center justify-center gap-2">
-              <span>Send Inquiry via WhatsApp</span>
+              <span data-i18n="formSubmit">Send Inquiry via WhatsApp</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
@@ -701,10 +727,10 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="bg-slateExec-950 text-slate-400 py-8 border-t border-slate-800/80 text-xs sm:text-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p>&copy; <span id="currentYear"></span> Yusra Rezk Adham. Head of Inclusion &amp; Special Education Specialist (UAE).</p>
+      <p data-i18n="footerText">&copy; 2026 Yusra Rezk Adham. Head of Inclusion &amp; Special Education Specialist (UAE).</p>
       <div class="flex items-center gap-5">
-        <a href="#top" class="hover:text-white transition-colors">Back to Top</a>
-        <button onclick="triggerPrintCV()" class="hover:text-white transition-colors">Print / Save CV</button>
+        <a data-i18n="backToTop" href="#top" class="hover:text-white transition-colors">Back to Top</a>
+        <a data-i18n="downloadCv" href="CV_Yusra_Adham_EN.pdf" download="CV_Yusra_Adham_EN.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Download CV (EN)</a>
       </div>
     </div>
   </footer>
@@ -719,8 +745,369 @@
   <textarea id="clipboardFallback" class="sr-only" aria-hidden="true"></textarea>
 
   <script>
-    // Set current year dynamically
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    // Bilingual Dictionary (English <-> Arabic)
+    const translations = {
+      en: {
+        pageTitle: "Yusra Rezk Adham | Head of Inclusion & Special Education Specialist (UAE)",
+        metaDesc: "Yusra Rezk Adham — Head of Inclusion & Special Education Specialist (Autism & Down Syndrome) in the UAE with 7+ years of experience supporting Students of Determination across American and international schools.",
+        switchBtnLabel: "عربي",
+        brandName: "Yusra Rezk Adham",
+        brandRole: "Head of Inclusion & SEN Specialist",
+        navImpact: "Impact",
+        navLeadership: "Leadership",
+        navExperience: "Experience",
+        navCompetencies: "Competencies",
+        navCredentials: "Credentials",
+        navContact: "Contact",
+        mobileImpact: "Measurable Impact",
+        mobileLeadership: "Leadership Philosophy",
+        mobileExperience: "Career Experience",
+        mobileCompetencies: "Core Competencies",
+        mobileCredentials: "Academic Credentials",
+        downloadCv: "Download CV (EN)",
+        downloadCvFull: "Download CV (PDF)",
+        scheduleConsultation: "Schedule Consultation",
+        heroBadgeRole: "Head of Inclusion & Special Education Specialist (SENCO)",
+        heroBadgeCountry: "United Arab Emirates",
+        heroName: "Yusra Rezk Adham",
+        heroSubtitle: "Inclusive Education Leadership • Autism & Down Syndrome Specialist",
+        heroSummary: "Accomplished Special Education Leader with 7+ years of experience spearheading school-wide inclusion frameworks, designing data-driven Individualized Education Plans (IEPs), and mentoring multidisciplinary teams across American and international schools in the UAE.",
+        ctaLeadership: "Discuss Leadership Opportunities",
+        ctaWhatsapp: "WhatsApp Direct",
+        snapshotEyebrow: "Executive Snapshot",
+        snapshotSub: "Inclusion & SEN Leadership",
+        snapshotBadge: "UAE Ready",
+        snapRoleLabel: "Target Leadership Roles",
+        snapRoleVal: "Head of Inclusion, SEN Coordinator (SENCO), Inclusion Lead",
+        snapLocLabel: "Preferred Emirates",
+        snapLocVal: "Sharjah, Ajman & Dubai (American & International Curricula)",
+        snapEduLabel: "Academic Foundation",
+        snapEduVal: "B.A. Special Education + 2 Postgraduate Diplomas",
+        snapPhoneLabel: "Direct Contact",
+        impactEyebrow: "Evidence-Based Outcomes",
+        impactHeading: "Measurable Department & Student Impact",
+        impactSub: "Accountable leadership grounded in weekly behavioral tracking, structured IEP benchmarks, and collaborative classroom support.",
+        metric1Title: "Termly IEP Goal Attainment",
+        metric1Desc: "Achieved across 30 Students of Determination through structured, data-driven intervention cycles.",
+        metric2Title: "Reduction in Challenging Behaviors",
+        metric2Desc: "Delivered via Positive Behavior Support (PBS) systems, functional assessments, and consistent reinforcement.",
+        metric3Num: "7+ Yrs",
+        metric3Title: "Inclusive Education Experience",
+        metric3Desc: "Progressive leadership across American and Egyptian schools in the UAE, mentoring teachers and support staff.",
+        metric4Title: "Students Guided to Independence",
+        metric4Desc: "Supported across early intervention, inclusive mainstream classrooms, and individualized scaffolding plans.",
+        philEyebrow: "Department Governance",
+        philHeading: "How I Lead a School-Wide Inclusion Department",
+        philSub: "Effective inclusion moves beyond isolated pull-out sessions. My leadership framework embeds sustainable, inspection-ready support across every classroom.",
+        pillar1Title: "IEP Governance & Inspection Readiness",
+        pillar1Desc: "Establishing standardized screening, SMART IEP documentation, and weekly progress tracking aligned with UAE Ministry of Education (MOE) and SPEA school inspection frameworks.",
+        pillar2Title: "Teacher Coaching & Co-Teaching",
+        pillar2Desc: "Empowering homeroom teachers and Learning Support Assistants (LSAs) through practical PD workshops, curriculum differentiation templates, and assistive technology integration.",
+        pillar3Title: "Multidisciplinary & Family Alignment",
+        pillar3Desc: "Coordinating seamlessly with Speech & Language Pathologists, Occupational Therapists, and parents to ensure consistent behavioral and academic strategies at school and home.",
+        expEyebrow: "Career Progression",
+        expHeading: "Leadership & Special Education Experience",
+        role1Date: "2024 – Present",
+        role1Tag: "United Arab Emirates • American Curriculum",
+        role1Title: "Special Education Lead / Inclusion Coordinator",
+        role1Org: "Al Shu'la American School",
+        role1B1: "Spearheaded the design, execution, and weekly progress monitoring of Individualized Education Plans (IEPs) for 30 Students of Determination (Autism Spectrum & Down Syndrome), achieving an 80% termly goal attainment rate.",
+        role1B2: "Guided general education faculty and support staff in curriculum modification, differentiated instruction, and educational/assistive technology integration.",
+        role1B3: "Reduced challenging classroom behaviors by 35% through structured Positive Behavior Support (PBS) systems and weekly behavioral data analysis.",
+        role1B4: "Maintained comprehensive inclusion case files and progress reports aligned with UAE school quality and inspection requirements.",
+        role2Date: "2022 – 2024",
+        role2Tag: "Inclusive School Environment",
+        role2Title: "Special Education Specialist",
+        role2Org: "Sudanese Egyptian School",
+        role2B1: "Directed individualized academic and behavioral intervention plans for 20 Students of Determination within an inclusive mainstream setting.",
+        role2B2: "Chaired regular parent progress reviews and multidisciplinary case conferences to align home and classroom support strategies.",
+        role2B3: "Designed adapted instructional materials and sensory-friendly learning routines to strengthen student engagement and retention.",
+        role3Date: "2019 – 2022",
+        role3Tag: "Learning Support & Independence",
+        role3Title: "Learning Support Specialist",
+        role3Org: "Sudanese Egyptian School",
+        role3B1: "Supported approximately 60 students through structured task analysis, gradual fading of prompts, and targeted skill-building to foster independent learning.",
+        role3B2: "Tracked daily academic milestones and behavioral observations to inform teacher planning and termly evaluations.",
+        compEyebrow: "Executive Capabilities",
+        compHeading: "Core Inclusion & Clinical Competencies",
+        comp1Title: "Inclusion Governance & Policy",
+        comp1T1: "School-Wide Inclusion Policy",
+        comp1T2: "SENCO Department Coordination",
+        comp1T3: "SPEA & MOE Inspection Readiness",
+        comp1T4: "Faculty PD Workshops",
+        comp2Title: "IEP & Curriculum Strategy",
+        comp2T1: "IEP Design & Benchmarking",
+        comp2T2: "Curriculum Modification",
+        comp2T3: "Differentiated Instruction",
+        comp2T4: "Assistive Technology Integration",
+        comp3Title: "Behavioral & Clinical Assessment",
+        comp3T1: "Functional Behavior Assessment (FBA)",
+        comp3T2: "Positive Behavior Support (PBS)",
+        comp3T3: "Task Analysis & Scaffolding",
+        comp3T4: "Weekly Data Analytics",
+        comp4Title: "Multidisciplinary & Family Leadership",
+        comp4T1: "Leading LSA & Support Teams",
+        comp4T2: "Speech & OT Coordination",
+        comp4T3: "Parent Advocacy & Coaching",
+        comp4T4: "Autism & Down Syndrome Care",
+        eduEyebrow: "Academic Background",
+        eduHeading: "Degrees & Diplomas",
+        deg1Tag: "Postgraduate",
+        deg1Title: "Diploma in Special Education",
+        deg1Sub: "Advanced Specialization in Inclusive Pedagogy & Intervention",
+        deg2Tag: "Specialized Diploma",
+        deg2Title: "UC Math Skills Development Diploma",
+        deg2Sub: "Cognitive & Mathematical Skill Building Program",
+        deg3Tag: "Bachelor's Degree",
+        deg3Title: "B.A. in Special Education",
+        deg3Sub: "Alexandria University",
+        certEyebrow: "Continuous Development",
+        certHeading: "Training & Languages",
+        certCardTitle: "Specialized Courses & Training",
+        cert1: "Learning Difficulties Support",
+        cert1Date: "March 2023",
+        cert2: "Montessori Educational Method",
+        cert2Date: "December 2020",
+        cert3: "Speech & Language Therapy",
+        cert4: "Special Education Fundamentals",
+        cert5: "Behavior Modification & Management",
+        cert6: "Early Childhood Education",
+        cert6Date: "April 2019",
+        certCertified: "Certified",
+        langArLabel: "Arabic",
+        langArVal: "Native Proficiency",
+        langArDesc: "Parent partnership, policy & instruction",
+        langEnLabel: "English",
+        langEnVal: "Professional Working Proficiency",
+        langEnDesc: "IEP authoring, reporting & school leadership",
+        contactEyebrow: "Connect Directly",
+        contactHeading: "Ready to Lead Your School's Inclusion Vision",
+        contactSub: "Available for Head of Inclusion / SEN Coordinator appointments and consultations across Sharjah, Ajman, and Dubai.",
+        phoneCardLabel: "Direct Phone (UAE)",
+        waCardLabel: "Instant Messaging",
+        waCardValue: "Message via WhatsApp",
+        copyPhoneBtn: "Copy Phone Number (+971 50 504 6872)",
+        formTitle: "Send a Direct School / Leadership Inquiry",
+        formSub: "Fill in your details below to launch a pre-formatted WhatsApp message directly to Ms. Yusra.",
+        formNameLabel: "Your Name / Title",
+        formNamePh: "e.g., Principal / HR Director",
+        formSchoolLabel: "School / Organization",
+        formSchoolPh: "e.g., International School, Sharjah",
+        formFocusLabel: "Inquiry Focus",
+        optHead: "Head of Inclusion / SENCO Leadership Role",
+        optSpec: "Special Education Specialist Position",
+        optConsult: "Inclusion Program Consultation",
+        formMsgLabel: "Brief Message",
+        formMsgPh: "Share interview availability, school location, or role details...",
+        formSubmit: "Send Inquiry via WhatsApp",
+        footerText: "© 2026 Yusra Rezk Adham. Head of Inclusion & Special Education Specialist (UAE).",
+        backToTop: "Back to Top",
+        copiedToast: "Phone number copied: +971 50 504 6872",
+        waToast: "Opening WhatsApp with your formatted inquiry..."
+      },
+      ar: {
+        pageTitle: "يسرا رزق أدهم | رئيسة قسم الدمج وأخصائية تربية خاصة (الإمارات)",
+        metaDesc: "يسرا رزق أدهم — رئيسة قسم الدمج وأخصائية تربية خاصة (توحد ومتلازمة داون) في الإمارات بخبرة تتجاوز 7 سنوات في دعم أصحاب الهمم في المدارس الأمريكية والدولية.",
+        switchBtnLabel: "EN",
+        brandName: "يسرا رزق أدهم",
+        brandRole: "رئيسة قسم الدمج وأخصائية تربية خاصة",
+        navImpact: "النتائج",
+        navLeadership: "القيادة",
+        navExperience: "الخبرات",
+        navCompetencies: "المهارات",
+        navCredentials: "المؤهلات",
+        navContact: "تواصل معي",
+        mobileImpact: "النتائج والأثر",
+        mobileLeadership: "فلسفة إدارة القسم",
+        mobileExperience: "الخبرات العملية",
+        mobileCompetencies: "المهارات والكفاءات",
+        mobileCredentials: "المؤهلات والدورات",
+        downloadCv: "تحميل السيرة (EN)",
+        downloadCvFull: "تحميل السيرة الذاتية (PDF)",
+        scheduleConsultation: "تواصل للاستفسار",
+        heroBadgeRole: "رئيسة قسم الدمج وأخصائية تربية خاصة (SENCO)",
+        heroBadgeCountry: "دولة الإمارات العربية المتحدة",
+        heroName: "يسرا رزق أدهم",
+        heroSubtitle: "قيادة الدمج التربوي • أخصائية التوحد ومتلازمة داون",
+        heroSummary: "قائدة متخصصة في التربية الخاصة بخبرة تزيد عن 7 سنوات في بناء منظومات الدمج المدرسي، وإعداد الخطط التربوية الفردية (IEPs) المبنية على البيانات، وتوجيه فرق الدعم التعليمي في المدارس الأمريكية والدولية بالإمارات.",
+        ctaLeadership: "مناقشة فرص قيادة الدمج",
+        ctaWhatsapp: "تواصل عبر واتساب",
+        snapshotEyebrow: "ملخص تنفيذي",
+        snapshotSub: "قيادة الدمج والتربية الخاصة",
+        snapshotBadge: "جاهزة بالعمل بالإمارات",
+        snapRoleLabel: "المناصب القيادية المستهدفة",
+        snapRoleVal: "رئيسة قسم الدمج، منسقة احتياجات خاصة (SENCO)، قائدة دمج",
+        snapLocLabel: "الإمارات المفضلة",
+        snapLocVal: "الشارقة، عجمان ودبي (المناهج الأمريكية والدولية)",
+        snapEduLabel: "الأساس الأكاديمي",
+        snapEduVal: "بكالوريوس تربية خاصة + دبلومتان متخصصتان",
+        snapPhoneLabel: "التواصل المباشر",
+        impactEyebrow: "نتائج مبنية على البيانات",
+        impactHeading: "أثر ملموس على القسم والطلاب",
+        impactSub: "قيادة مسؤولة تعتمد على المتابعة السلوكية الأسبوعية، ومؤشرات الخطط الفردية المنظمة، والتعاون المستمر داخل الصف.",
+        metric1Title: "تحقيق أهداف الخطط الفردية (IEP)",
+        metric1Desc: "تحقيق 80% من الأهداف الفصلية لـ 30 طالباً من أصحاب الهمم عبر خطط تدخل منظمة ومبنية على البيانات.",
+        metric2Title: "تقليل السلوكيات الصعبة",
+        metric2Desc: "انخفاض بنسبة 35% بفضل أنظمة الدعم السلوكي الإيجابي (PBS) والتقييم الوظيفي والتعزيز المستمر.",
+        metric3Num: "+7 سنوات",
+        metric3Title: "خبرة في التربية الخاصة والدمج",
+        metric3Desc: "تدرج مهني وخبرة عملية في المدارس الأمريكية والمصرية بالإمارات مع توجيه المعلمين وفرق الدعم.",
+        metric4Title: "طلاب تم دعم استقلاليتهم",
+        metric4Desc: "دعم الطلاب عبر التدخل المبكر والصفوف الدامجة وخطط السقالات التعليمية الفردية.",
+        philEyebrow: "حوكمة القسم",
+        philHeading: "كيف أقود قسم الدمج على مستوى المدرسة",
+        philSub: "الدمج الفعال يتجاوز الجلسات الفردية المعزولة؛ إذ يعتمد إطار عملي على بناء منظومة مستدامة وجاهزة للتقييم والرقابة المدرسية.",
+        pillar1Title: "حوكمة الخطط الفردية والجاهزية للتقييم",
+        pillar1Desc: "تطبيق معايير الفرز المبكر، وصياغة خطط فردية قابلة للقياس (SMART IEPs)، والمتابعة الأسبوعية المتوافقة مع معايير وزارة التربية وهيئة الشارقة للتعليم الخاص (SPEA).",
+        pillar2Title: "تدريب المعلمين والتدريس التشاركي",
+        pillar2Desc: "تمكين معلمي الفصول ومساعدي الدعم التعليمي (LSAs) عبر ورش عمل عملية، ونماذج تكييف المناهج، ودمج التقنيات المساعدة والتعليمية.",
+        pillar3Title: "التكامل متعدد التخصصات والشراكة الأسرية",
+        pillar3Desc: "التنسيق المستمر مع أخصائيي التخاطب والعلاج الوظيفي وأولياء الأمور لضمان اتساق الاستراتيجيات السلوكية والتعليمية في المدرسة والمنزل.",
+        expEyebrow: "المسار المهني",
+        expHeading: "الخبرات القيادية والتربوية",
+        role1Date: "2024 – حتى الآن",
+        role1Tag: "الإمارات العربية المتحدة • المنهج الأمريكي",
+        role1Title: "قائدة تربية خاصة / منسقة دمج",
+        role1Org: "مدرسة الشعلة الأمريكية",
+        role1B1: "قيادة تصميم وتنفيذ ومتابعة الخطط التربوية الفردية (IEPs) أسبوعياً لـ 30 طالباً من أصحاب الهمم (التوحد ومتلازمة داون)، وتحقيق نسبة 80% في إنجاز الأهداف الفصلية.",
+        role1B2: "توجيه معلمي الفصول وفرق الدعم في تكييف المناهج، والتمايز التعليمي، ودمج الألعاب التعليمية والتقنيات المساعدة.",
+        role1B3: "تقليل السلوكيات الصعبة داخل الصف بنسبة 35% عبر أنظمة الدعم السلوكي الإيجابي (PBS) وتحليل البيانات السلوكية أسبوعياً.",
+        role1B4: "تنظيم ملفات الحالات وتقارير التقدم بما يتوافق مع متطلبات الجودة والرقابة المدرسية في الإمارات.",
+        role2Date: "2022 – 2024",
+        role2Tag: "بيئة مدرسية دامجة",
+        role2Title: "أخصائية تربية خاصة",
+        role2Org: "المدرسة السودانية المصرية",
+        role2B1: "إدارة الخطط الأكاديمية والسلوكية الفردية لـ 20 طالباً من أصحاب الهمم ضمن بيئة صفية دامجة.",
+        role2B2: "قيادة اجتماعات المتابعة الدورية مع أولياء الأمور والفرق المتخصصة لتوحيد خطط الدعم بين البيت والمدرسة.",
+        role2B3: "إعداد مواد تعليمية مكيفة وأنشطة منظمة مراعية للحواس لتعزيز اندماج الطلاب واستيعابهم.",
+        role3Date: "2019 – 2022",
+        role3Tag: "الدعم التعليمي والاستقلالية",
+        role3Title: "أخصائية دعم تعليمي",
+        role3Org: "المدرسة السودانية المصرية",
+        role3B1: "دعم نحو 60 طالباً عبر تحليل المهام، وتقليل التلقين تدريجياً، وبناء المهارات المستهدفة لتعزيز التعلم المستقل.",
+        role3B2: "متابعة المؤشرات الأكاديمية والملاحظات السلوكية اليومية لدعم التخطيط الصفي والتقييم الفصلي.",
+        compEyebrow: "الكفاءات التنفيذية",
+        compHeading: "مهارات قيادة الدمج والتربية الخاصة",
+        comp1Title: "حوكمة الدمج والسياسات المدرسية",
+        comp1T1: "سياسة الدمج الشاملة بالمدرسة",
+        comp1T2: "تنسيق قسم الاحتياجات الخاصة (SENCO)",
+        comp1T3: "الجاهزية لتقييم SPEA ووزارة التربية",
+        comp1T4: "ورش التطوير المهني للمعلمين",
+        comp2Title: "الخطط الفردية وتكييف المناهج",
+        comp2T1: "بناء الخطط الفردية (IEP) ومؤشراتها",
+        comp2T2: "تكييف وتعديل المناهج",
+        comp2T3: "التدريس المتمايز",
+        comp2T4: "دمج التقنيات المساعدة",
+        comp3Title: "التقييم السلوكي والتربوي",
+        comp3T1: "التقييم الوظيفي للسلوك (FBA)",
+        comp3T2: "الدعم السلوكي الإيجابي (PBS)",
+        comp3T3: "تحليل المهام والسقالات التعليمية",
+        comp3T4: "تحليل البيانات الأسبوعية",
+        comp4Title: "القيادة متعددة التخصصات والأسرة",
+        comp4T1: "قيادة فرق الدعم التعليمي (LSAs)",
+        comp4T2: "التنسيق مع التخاطب والعلاج الوظيفي",
+        comp4T3: "إرشاد ومناصرة أولياء الأمور",
+        comp4T4: "رعاية التوحد ومتلازمة داون",
+        eduEyebrow: "الخلفية الأكاديمية",
+        eduHeading: "المؤهلات والشهادات الجامعية",
+        deg1Tag: "دبلومة متخصصة",
+        deg1Title: "دبلومة التربية الخاصة",
+        deg1Sub: "تخصص متقدم في استراتيجيات الدمج والتدخل التربوي",
+        deg2Tag: "دبلومة مهارات",
+        deg2Title: "دبلومة تنمية المهارات — UC Math",
+        deg2Sub: "تنمية المهارات الذهنية والرياضية",
+        deg3Tag: "بكالوريوس",
+        deg3Title: "بكالوريوس التربية الخاصة",
+        deg3Sub: "جامعة الإسكندرية (2019)",
+        certEyebrow: "التطوير المستمر",
+        certHeading: "الدورات التدريبية واللغات",
+        certCardTitle: "الدورات والتدريبات المتخصصة",
+        cert1: "دعم صعوبات التعلم",
+        cert1Date: "مارس 2023",
+        cert2: "طريقة مونتيسوري التعليمية",
+        cert2Date: "ديسمبر 2020",
+        cert3: "التخاطب واللغة",
+        cert4: "أساسيات التربية الخاصة",
+        cert5: "تعديل وإدارة السلوك",
+        cert6: "الطفولة المبكرة",
+        cert6Date: "أبريل 2019",
+        certCertified: "معتمدة",
+        langArLabel: "العربية",
+        langArVal: "اللغة الأم",
+        langArDesc: "الشراكة الأسرية، السياسات والتدريس",
+        langEnLabel: "الإنجليزية",
+        langEnVal: "إجادة عملية مهنية",
+        langEnDesc: "صياغة الخطط والتقارير والقيادة المدرسية",
+        contactEyebrow: "تواصل مباشر",
+        contactHeading: "جاهزة لقيادة منظومة الدمج في مدرستك",
+        contactSub: "متاحة لفرص رئاسة قسم الدمج / تنسيق الاحتياجات الخاصة والاستشارات في الشارقة وعجمان ودبي.",
+        phoneCardLabel: "رقم الهاتف المباشر (الإمارات)",
+        waCardLabel: "مراسلة فورية",
+        waCardValue: "مراسلة عبر واتساب",
+        copyPhoneBtn: "نسخ رقم الهاتف (+971 50 504 6872)",
+        formTitle: "إرسال استفسار مباشر للمدرسة أو الإدارة",
+        formSub: "أدخل بياناتك لفتح رسالة واتساب منسقة ومباشرة إلى الأستاذة يسرا.",
+        formNameLabel: "الاسم / المسمى الوظيفي",
+        formNamePh: "مثال: مدير المدرسة / مسؤول الموارد البشرية",
+        formSchoolLabel: "المدرسة / الجهة",
+        formSchoolPh: "مثال: مدرسة دولية — الشارقة",
+        formFocusLabel: "مجال الاستفسار",
+        optHead: "منصب رئيسة قسم الدمج / منسقة احتياجات خاصة (SENCO)",
+        optSpec: "وظيفة أخصائية تربية خاصة",
+        optConsult: "استشارة برنامج الدمج المدرسي",
+        formMsgLabel: "رسالة مختصرة",
+        formMsgPh: "اكتب تفاصيل الوظيفة أو موقع المدرسة أو موعد المقابلة...",
+        formSubmit: "إرسال الاستفسار عبر واتساب",
+        footerText: "© 2026 يسرا رزق أدهم. رئيسة قسم الدمج وأخصائية تربية خاصة (الإمارات).",
+        backToTop: "العودة للأعلى",
+        copiedToast: "تم نسخ رقم الهاتف: +971 50 504 6872",
+        waToast: "جاري فتح واتساب برسالة الاستفسار الجاهزة..."
+      }
+    };
+
+    let currentLang = 'en';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = translations[lang] || translations.en;
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute('lang', lang);
+      htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+      // Update page title & meta tags
+      document.title = dict.pageTitle;
+      const metaDesc = document.getElementById('metaDesc');
+      if (metaDesc) metaDesc.setAttribute('content', dict.metaDesc);
+      const ogTitle = document.getElementById('ogTitle');
+      if (ogTitle) ogTitle.setAttribute('content', dict.pageTitle);
+      const ogDesc = document.getElementById('ogDesc');
+      if (ogDesc) ogDesc.setAttribute('content', dict.metaDesc);
+
+      // Update all elements with data-i18n
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Update placeholders
+      const nameInput = document.getElementById('senderName');
+      const schoolInput = document.getElementById('schoolName');
+      const msgInput = document.getElementById('inquiryMessage');
+      if (nameInput && dict.formNamePh) nameInput.placeholder = dict.formNamePh;
+      if (schoolInput && dict.formSchoolPh) schoolInput.placeholder = dict.formSchoolPh;
+      if (msgInput && dict.formMsgPh) msgInput.placeholder = dict.formMsgPh;
+
+      // Update language switcher button labels
+      document.querySelectorAll('.lang-label').forEach(label => {
+        label.textContent = dict.switchBtnLabel;
+      });
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+    }
 
     // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -765,18 +1152,10 @@
       fallback.select();
       try {
         document.execCommand('copy');
-        showToast('Phone number copied: +971 50 504 6872');
+        showToast(translations[currentLang].copiedToast);
       } catch (err) {
         showToast('Number: +971 50 504 6872');
       }
-    }
-
-    // Trigger clean Executive CV print/save PDF
-    function triggerPrintCV() {
-      showToast('Preparing clean Executive CV for print / PDF export...');
-      setTimeout(() => {
-        window.print();
-      }, 450);
     }
 
     // Handle Direct School Inquiry Form -> opens formatted WhatsApp message
@@ -795,7 +1174,7 @@
         `Message: ${msg}`;
 
       const whatsappUrl = `https://wa.me/971505046872?text=${encodeURIComponent(fullMessage)}`;
-      showToast('Opening WhatsApp with your formatted inquiry...');
+      showToast(translations[currentLang].waToast);
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     });
   </script>
